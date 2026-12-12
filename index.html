@@ -338,14 +338,15 @@
     }
 
     .progress-slot {
-      min-width: 64px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
       border: 1px solid rgba(217, 181, 108, 0.25);
       background: rgba(6, 10, 24, 0.6);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--text-muted);
       transition: all 0.35s ease;
     }
@@ -353,12 +354,13 @@
     .progress-slot.active {
       border-color: var(--gold);
       color: var(--gold-bright);
-      box-shadow: 0 0 16px rgba(217, 181, 108, 0.2);
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(217, 181, 108, 0.25);
     }
 
     .progress-slot.solved {
       border-color: var(--gold);
-      background: rgba(217, 181, 108, 0.2);
+      background: rgba(217, 181, 108, 0.22);
       color: var(--gold-bright);
       font-weight: 600;
     }
@@ -1303,16 +1305,16 @@
         </svg>
       </div>
 
-      <p class="eyebrow">Llave secreta</p>
-      <h1 class="lock-title font-serif gold-gradient-text" style="font-size: 2.15rem; margin-bottom: 10px;">Descubre la Contraseña</h1>
+      <p class="eyebrow">Pequeño cuestionario</p>
+      <h1 class="lock-title font-serif gold-gradient-text" style="font-size: 2.15rem; margin-bottom: 10px;">Antes de Abrir tu Sobre</h1>
       <p class="lock-subtitle" style="margin-bottom: 16px;">
-        Responde estas pistas sobre nuestra historia para desbloquear tu sobre secreto
+        Responde estas 5 preguntas sobre nuestra historia para desbloquear tu invitación
       </p>
 
-      <div class="password-progress" id="password-progress" aria-label="Progreso de llaves"></div>
+      <div class="password-progress" id="password-progress" aria-label="Progreso del cuestionario"></div>
 
       <div class="clue-question-box">
-        <div class="clue-step-label" id="clue-step-label">Pista 1 de 3</div>
+        <div class="clue-step-label" id="clue-step-label">Pregunta 1 de 5</div>
         <p class="clue-question-text" id="clue-question-text"></p>
       </div>
 
@@ -1322,12 +1324,11 @@
           id="password-input"
           class="password-input"
           placeholder="Escribe tu respuesta aquí…"
-          aria-label="Respuesta a la pista"
+          aria-label="Respuesta a la pregunta"
           required
         />
         <button type="submit" class="btn-gold" style="max-width: 100%; padding: 14px 24px;">
-          <span>Probar respuesta</span>
-          <span aria-hidden="true">🔑</span>
+          <span>Enviar respuesta</span>
         </button>
         <div class="password-feedback" id="password-feedback" aria-live="polite"></div>
         <button type="button" class="hint-toggle" id="hint-toggle">¿Necesitas una pista?</button>
@@ -1526,33 +1527,49 @@
       unlockDateISO: '2026-12-12T00:00:00',
       unlockDateLabel: 'Disponible mañana · 12 de Diciembre',
 
-      // CONTRASEÑA DE RECUERDOS (pistas que debe responder para abrir el sobre)
-      // - Pon enabled: false si en algún momento quieres desactivar el candado.
-      // - acceptedAnswers: puedes poner varias formas válidas de escribir la respuesta (no importan mayúsculas ni acentos).
-      // - fragment: palabra o símbolo que se ilumina al acertar cada pista.
+      // CUESTIONARIO SECRETO (5 preguntas para desbloquear el sobre)
+      // - Pon enabled: false si en algún momento quieres desactivar el cuestionario.
+      // - acceptedAnswers: no importan mayúsculas, acentos ni signos de puntuación.
       secretLock: {
         enabled: true,
         steps: [
           {
-            question: '¿Dónde fue nuestra primera cita?',
-            hint: 'Piensa en el primer lugar al que salimos juntos…',
-            acceptedAnswers: ['cine', 'el cine', 'en el cine'],
-            fragment: '14',
-            successMsg: '¡Exacto! Qué bonito recuerdo 💛'
+            question: '¿Cuál es nuestro chocolate favorito (o al menos el que más comemos)?',
+            hint: 'Es crujiente, tiene relleno cremoso de avellana y siempre lo elegimos.',
+            acceptedAnswers: ['kinder bueno', 'kinderbueno', 'el kinder bueno', 'un kinder bueno', 'kinder'],
+            successMsg: '¡Exacto! Nada supera un Kinder Bueno contigo.'
           },
           {
-            question: '¿Qué fue lo primero que comimos juntos?',
-            hint: 'Algo delicioso que compartimos al inicio de nuestra historia…',
-            acceptedAnswers: ['tacos', 'unos tacos', 'pizza', 'hamburguesas'],
-            fragment: 'DIC',
-            successMsg: '¡Sí! Nunca se me va a olvidar'
+            question: '¿Cómo se llama el lugar donde fue nuestra primera cita? (recuerda cómo lo digo yo)',
+            hint: 'Piensa bien en cómo lo pronuncio yo siempre… empieza con K.',
+            acceptedAnswers: ['komodo', 'el komodo', 'en komodo', 'comodo', 'komodos'],
+            successMsg: '¡Sí! Komodo, qué gran recuerdo.'
           },
           {
-            question: '¿Qué día de diciembre es nuestro aniversario?',
-            hint: 'Solo escribe el número del día 💛',
-            acceptedAnswers: ['16', '16 de diciembre', 'dieciseis'],
-            fragment: 'AMOR',
-            successMsg: '¡Contraseña desbloqueada! Preparando tu sobre…'
+            question: '¿A dónde fuimos el día que te pedí que fueras mi novia?',
+            hint: 'Un lugar lleno de animales donde comenzó oficialmente nuestra historia.',
+            acceptedAnswers: ['al zoologico', 'zoologico', 'el zoologico', 'al zoo', 'zoo', 'un zoologico'],
+            successMsg: '¡Correcto! Un día que nunca voy a olvidar.'
+          },
+          {
+            question: '¿Cuál fue la opción que elegiste en el cuestionario cuando te pregunté que, en un caso hipotético de que te invitara a salir, cuál sería tu respuesta?',
+            hint: 'Fueron dos palabras que me hicieron sonreír muchísimo… (empieza con "Me…")',
+            acceptedAnswers: ['me encantaria', 'me encantariaaa'],
+            successMsg: '¡Exacto! "Me encantaría"… y hoy te lo vuelvo a preguntar.'
+          },
+          {
+            question: '¿Qué es lo que más amo de ti?',
+            hint: 'No es una sola cosa… es absolutamente todo lo que eres.',
+            acceptedAnswers: [
+              'todo me encanta de ti',
+              'todo',
+              'todo de ti',
+              'todo me encanta',
+              'todo lo de ti',
+              'absolutamente todo',
+              'todo en ti'
+            ],
+            successMsg: '¡Sí! Todo me encanta de ti. Preparando tu sobre…'
           }
         ]
       },
@@ -1839,12 +1856,12 @@
           const solved = idx < currentClueIndex;
           const active = idx === currentClueIndex;
           const cls = solved ? 'solved' : active ? 'active' : '';
-          const label = solved ? `✓ ${s.fragment}` : `Llave ${idx + 1}`;
+          const label = solved ? '✓' : `${idx + 1}`;
           return `<span class="progress-slot ${cls}">${label}</span>`;
         })
         .join('');
 
-      stepLabelEl.textContent = `Pista ${currentClueIndex + 1} de ${steps.length}`;
+      stepLabelEl.textContent = `Pregunta ${currentClueIndex + 1} de ${steps.length}`;
       questionTextEl.textContent = step.question;
       passwordInput.value = '';
       passwordInput.classList.remove('shake');
@@ -1884,7 +1901,7 @@
       if (isLast) {
         currentClueIndex = steps.length;
         progressEl.innerHTML = steps
-          .map((s) => `<span class="progress-slot solved">✓ ${s.fragment}</span>`)
+          .map(() => `<span class="progress-slot solved">✓</span>`)
           .join('');
         localStorage.setItem(PASSWORD_STORAGE_KEY, 'true');
         setTimeout(() => {
